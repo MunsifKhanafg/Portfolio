@@ -7,10 +7,10 @@
 export const profile = {
   name: 'Munsif Khan',
   initials: 'MK',
-  title: 'MERN Stack Developer & CS Student',
-  tagline: 'Building fast, real-time, production-grade web applications.',
+  title: 'MERN Stack Developer',
+  tagline: 'I build real-time, production-grade web apps, from database schema to polished UI.',
   location: 'Landi Kotal, Khyber Pakhtunkhwa, Pakistan',
-  status: 'Open to Opportunities',
+  status: 'Open to Remote Full-Stack Roles',
   email: 'munsifkhanafg@gmail.com',
   phone: '+92 309 9367750',
   // Your photos — add 1 or more. They'll auto-rotate with a crossfade in
@@ -20,17 +20,26 @@ export const profile = {
   photos: ['/photos/profile1.jpeg', '/photos/profile2.jpeg', '/photos/profile3.jpeg'],
   bio: [
     "I'm a full-stack developer working across the MERN stack — React, Node.js, Express, and MongoDB — with a focus on real-time systems and interfaces that feel considered rather than default.",
-    "Currently in my 7th semester of a BS in Computer Science, I split my time between coursework and shipping complete, working products: a restaurant POS with live order tracking over Socket.io, a service-booking platform, a property-rental dashboard, and more.",
+    "I build complete, working products: a restaurant POS with live order tracking over Socket.io, a service-booking platform, a property-rental dashboard, and more. I work as a freelance MERN stack developer, and I trained and mentored interns at DevBazm through project-based learning.",
     "I care about the details most people skip — route ordering that doesn't break in production, state that stays in sync across screens, and UI that respects the person using it.",
   ],
-  resumeUrl: '',
+  resumeUrl: '/cv.html',
 }
 
 export const socials = [
   { label: 'GitHub', url: 'https://github.com/MunsifKhanafg', icon: 'github' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/munsifkhan/', icon: 'linkedin' },
   { label: 'Phone', url: 'tel:+923099367750', icon: 'phone' },
+  { label: 'WhatsApp', url: 'https://wa.me/923099367750', icon: 'whatsapp' },
   { label: 'Email', url: 'mailto:munsifkhanafg@gmail.com', icon: 'mail' },
+]
+
+// ── Proof strip shown under the hero buttons ─────────────────────────────
+export const proofStats = [
+  { value: 'MERN', label: 'Hands-on experience' },
+  { value: 'Socket.io', label: 'Real-time apps' },
+  { value: 'REST APIs', label: 'Node & Express' },
+  { value: 'Remote', label: 'Open to roles' },
 ]
 
 // ── Bento grid content for the About section ──────────────────────────────
@@ -38,9 +47,9 @@ export const bento = {
   stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Redux Toolkit', 'Tailwind CSS', 'Socket.io'],
   currentlyLearning: ['Flutter', 'Mobile App Development', 'Game Development', 'System Design'],
   stats: [
-    { label: 'Semester', value: '7th / 8' },
-    { label: 'Program', value: 'BS CS' },
-    { label: 'Since', value: '2023' },
+    { label: 'Focus', value: 'MERN Stack' },
+    { label: 'Open to', value: 'Remote roles' },
+    { label: 'Experience', value: 'Freelancer' },
   ],
   hobbies: ['Shipping side projects', 'Reading about system design', 'Exploring new frameworks'],
 }
@@ -59,6 +68,12 @@ export const projects = [
     longDescription:
       'Built from the ground up on the MERN stack with Socket.io powering a real-time kitchen display system. Includes role-based staff access, table management, guest order flows, cook-time estimation with live progress bars, and a full light/dark theme system.',
     tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Redux'],
+    highlights: [
+      'Live kitchen display powered by Socket.io',
+      'Role-based staff access and table management',
+      'Guest ordering with live cook-time progress bars',
+      'Delivery tracking and admin-configurable payments',
+    ],
     github: '',
     live: 'https://restaurant-frontend-five-psi.vercel.app/',
     images: [
@@ -74,6 +89,32 @@ export const projects = [
     featured: true,
   },
   {
+    id: 'smart-campus',
+    name: 'ILMSphere',
+    description:
+      'An AI-enhanced university management platform with role-based admin panels for principal, HOD, teachers, finance staff, and students, covering admissions, fees, exams, library, and timetables in one system.',
+    longDescription:
+      'A large full-stack MERN system with a Node/Express REST API, MongoDB data models, JWT authentication, and role-specific dashboards. Includes admissions with merit lists, online fee payments, automatic timetable generation, attendance, examinations and results, a library desk, and an AI assistant that answers from course material.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Redux Toolkit', 'JWT', 'Stripe'],
+    highlights: [
+      'Role-based dashboards: principal, HOD, teacher, finance, student',
+      'Admissions with merit lists, plus fee management and online payments',
+      'Automatic timetable generation, attendance, exams and results',
+      'Library desk and an AI assistant that answers from course material',
+      'Automated test suite covering grading, fees, and security rules',
+    ],
+    github: 'https://github.com/MunsifKhanafg/smart-campus-frontend',
+    live: 'https://smart-campus-frontend-brown.vercel.app/',
+    images: [
+      '/projects/smart-campus-1.PNG',
+      '/projects/smart-campus-2.PNG',
+      '/projects/smart-campus-3.PNG',
+      '/projects/smart-campus-4.PNG',
+      '/projects/smart-campus-5.PNG',
+    ],
+    featured: true,
+  },
+  {
     id: 'smart-appointment-booking',
     name: 'Smart Appointment Booking',
     description:
@@ -81,7 +122,12 @@ export const projects = [
     longDescription:
       'A streamlined appointment-booking system covering slot availability, booking confirmation, and a clean scheduling flow for both clients and providers.',
     tags: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS'],
-    github: '',
+    highlights: [
+      'Real-time slot availability',
+      'Booking confirmation flow',
+      'Separate client and provider experience',
+    ],
+    github: 'https://github.com/MunsifKhanafg/smart-appointment-booking',
     live: 'https://smart-appointment-booking.vercel.app/',
     images: [
       '/projects/smart-appointment-booking-1.PNG',
@@ -99,6 +145,11 @@ export const projects = [
     longDescription:
       'Covers the full booking lifecycle — browsing available services, selecting time slots, and confirming appointments — with a clean, mobile-first interface.',
     tags: ['React', 'JavaScript', 'Tailwind CSS'],
+    highlights: [
+      'Browse services and pick time slots',
+      'Appointment confirmation and management',
+      'Mobile-first interface',
+    ],
     github: 'https://github.com/MunsifKhanafg/service-booking-app',
     live: 'https://munsifkhanafg.github.io/service-booking-app/',
     images: [
@@ -118,6 +169,11 @@ export const projects = [
     longDescription:
       'A dashboard-first interface for property managers to add and edit listings, track occupancy, and get a quick overview of rental performance.',
     tags: ['React', 'JavaScript', 'Tailwind CSS'],
+    highlights: [
+      'Add and edit property listings',
+      'Occupancy and availability tracking',
+      'At-a-glance rental overview',
+    ],
     github: 'https://github.com/MunsifKhanafg/property-rental-dashboard',
     live: 'https://munsifkhanafg.github.io/property-rental-dashboard/',
     images: [
@@ -136,41 +192,51 @@ export const projects = [
 // image: '/logos/college.png'. Leave it '' to keep the default icon badge.
 export const timeline = [
   {
+    id: 'freelance',
+    type: 'experience',
+    title: 'Freelance MERN Stack Developer',
+    org: 'Self-employed · Remote',
+    period: '',
+    description:
+      'Designing and building full-stack web applications for clients on the MERN stack (React, Node.js, Express, MongoDB), including real-time features with Socket.io.',
+    image: '',
+  },
+  {
+    id: 'devbzam',
+    type: 'experience',
+    title: 'Internship Trainer',
+    org: 'DevBazm',
+    period: 'Nov 2025 — Jan 2026',
+    description:
+      'Designed and delivered training programs, mentored interns through project-based learning, and built assessment tools to evaluate intern performance.',
+    image: '',
+  },
+  {
     id: 'bscs',
     type: 'education',
     title: 'BS Computer Science',
     org: 'Government Post Graduate College, Landi Kotal (affiliated with University of Peshawar)',
     period: '2023 — 2027',
     description:
-      'Currently in 7th semester. Coursework spans software engineering, mobile development, computer organization, and human-computer interaction.',
+      'Coursework spans software engineering, mobile development, computer organization, and human-computer interaction.',
     image: '',
   },
   {
     id: 'digiskills',
     type: 'education',
-    title: 'Frontend, MERN Stack, Mobile App & Game Development',
-    org: 'DigiSkills',
+    title: 'Online Certifications',
+    org: 'DigiSkills · Coursera',
     period: 'Online',
     description:
-      'Completed structured courses covering frontend development, the full MERN stack, mobile app development, and game development fundamentals.',
-    image: '',
-  },
-  {
-    id: 'devbzam',
-    type: 'experience',
-    title: 'Internship',
-    org: 'DEVBZAM',
-    period: '',
-    description:
-      'Hands-on experience applying full-stack development skills in a real team/production setting.',
+      'MERN Stack Development and Gaming in Mobile Applications (DigiSkills). Introduction to Front-End Development, Programming with JavaScript, and Version Control (Coursera).',
     image: '',
   },
 ]
 
 // ── Skills matrix ──────────────────────────────────────────────────────
 export const skills = {
-  Languages: ['JavaScript', 'HTML5', 'CSS3', 'SQL'],
+  Languages: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'PHP', 'SQL'],
   'Frameworks & Libraries': ['React', 'Redux Toolkit', 'Node.js', 'Express', 'Tailwind CSS', 'Flutter'],
-  Databases: ['MongoDB'],
-  'Tools & Platforms': ['Git', 'GitHub', 'Socket.io', 'Docker', 'Jenkins', 'Kubernetes', 'CI/CD', 'Vercel'],
+  Databases: ['MongoDB', 'MySQL'],
+  'Tools & Platforms': ['Git', 'GitHub', 'REST APIs', 'Socket.io', 'Vercel'],
 }

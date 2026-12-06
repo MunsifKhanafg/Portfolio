@@ -9,6 +9,7 @@ import Timeline from './components/Timeline.jsx'
 import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import WhatsAppFloat from './components/WhatsAppFloat.jsx'
 
 export default function App() {
   const { scrollYProgress } = useScroll()
@@ -54,6 +55,7 @@ export default function App() {
       </motion.main>
 
       <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FiGithub, FiExternalLink, FiArrowUpRight } from 'react-icons/fi'
-import { projects } from '../data/portfolioData.js'
+import { FiGithub, FiExternalLink, FiArrowUpRight, FiCheck } from 'react-icons/fi'
+import { projects, socials } from '../data/portfolioData.js'
 import SectionHeading from './SectionHeading.jsx'
 
 // Deterministic gradient per project (based on id) so placeholder cards
@@ -66,7 +66,9 @@ function ProjectCover({ project }) {
       <motion.img
         key={validSources[safeIndex]}
         src={validSources[safeIndex]}
-        alt={project.name}
+        alt={`${project.name} screenshot`}
+        loading="lazy"
+        decoding="async"
         onError={() => markFailed(sources.indexOf(validSources[safeIndex]))}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -138,6 +140,17 @@ function ProjectCard({ project, index, large }) {
 
         <p className="mt-3 text-sm text-slate-400">{project.description}</p>
 
+        {project.highlights?.length > 0 && (
+          <ul className="mt-4 space-y-1.5">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-2 text-sm text-slate-300">
+                <FiCheck className="mt-0.5 shrink-0 text-accent-emerald" size={14} />
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
@@ -179,6 +192,20 @@ export default function Projects() {
           {projects.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} large={project.featured} />
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <p className="text-slate-400">Want to see more of my work?</p>
+          <a
+            href={socials.find((s) => s.icon === 'github')?.url}
+            target="_blank"
+            rel="noreferrer"
+            className="cursor-hover glass glass-hover mt-4 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+          >
+            <FiGithub />
+            Explore more projects on GitHub
+            <FiArrowUpRight />
+          </a>
         </div>
       </div>
     </section>

@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FiCopy, FiCheck, FiGithub, FiLinkedin, FiMail, FiPhone, FiArrowUpRight } from 'react-icons/fi'
+import { FiCopy, FiCheck, FiGithub, FiLinkedin, FiMail, FiPhone, FiArrowUpRight, FiDownload } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
 import { profile, socials } from '../data/portfolioData.js'
+import { useResumeAvailable } from '../lib/resume.js'
 import SectionHeading from './SectionHeading.jsx'
 
-const ICONS = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, phone: FiPhone }
+const ICONS = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, phone: FiPhone, whatsapp: FaWhatsapp }
 
 export default function Contact() {
+  const hasResume = useResumeAvailable()
   const [copiedField, setCopiedField] = useState(null) // 'email' | 'phone' | null
 
   const handleCopy = async (field, value) => {
@@ -61,6 +64,17 @@ export default function Contact() {
               Send an email
               <FiArrowUpRight />
             </a>
+            {hasResume && (
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="cursor-hover glass glass-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+              >
+                <FiDownload />
+                View CV
+              </a>
+            )}
           </div>
 
           {profile.phone && (
@@ -72,6 +86,15 @@ export default function Contact() {
                 {copiedField === 'phone' ? <FiCheck /> : <FiPhone />}
                 {copiedField === 'phone' ? 'Copied!' : profile.phone}
               </button>
+              <a
+                href={`https://wa.me/${profile.phone.replace(/\D/g, '')}?text=${encodeURIComponent("Hi Munsif, I saw your portfolio and I'd like to talk.")}`}
+                target="_blank"
+                rel="noreferrer"
+                className="cursor-hover inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              >
+                <FaWhatsapp size={18} />
+                Chat on WhatsApp
+              </a>
               <a
                 href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}
                 className="cursor-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-400 hover:text-white"

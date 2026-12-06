@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
-import { FiGithub, FiLinkedin, FiMail, FiPhone, FiArrowDown, FiArrowUpRight } from 'react-icons/fi'
-import { profile, socials } from '../data/portfolioData.js'
+import { FiGithub, FiLinkedin, FiMail, FiPhone, FiArrowDown, FiArrowUpRight, FiDownload } from 'react-icons/fi'
+import { FaWhatsapp } from 'react-icons/fa'
+import { profile, socials, proofStats } from '../data/portfolioData.js'
 import { scrollToId } from '../lib/scroll.js'
+import { useResumeAvailable } from '../lib/resume.js'
 
-const ICONS = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, phone: FiPhone }
+const ICONS = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, phone: FiPhone, whatsapp: FaWhatsapp }
 
 const container = {
   hidden: {},
@@ -15,6 +17,8 @@ const item = {
 }
 
 export default function Hero() {
+  const hasResume = useResumeAvailable()
+
   return (
     <section
       id="home"
@@ -76,9 +80,32 @@ export default function Hero() {
           >
             Get In Touch
           </button>
+          {hasResume && (
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="cursor-hover glass glass-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+            >
+              <FiDownload />
+              View CV
+            </a>
+          )}
         </motion.div>
 
-        <motion.div variants={item} className="mt-14 flex items-center gap-4">
+        <motion.div
+          variants={item}
+          className="mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
+        >
+          {proofStats.map((s) => (
+            <div key={s.label} className="glass rounded-2xl px-4 py-3">
+              <p className="font-display text-lg font-semibold text-white">{s.value}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{s.label}</p>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div variants={item} className="mt-10 flex items-center gap-4">
           {socials.map((s) => {
             const Icon = ICONS[s.icon] ?? FiArrowUpRight
             return (

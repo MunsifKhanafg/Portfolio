@@ -71,6 +71,7 @@ export default function Navbar() {
   const desktopLinks = LINKS.filter((l) => l.id !== 'home')
 
   return (
+    <>
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled || open ? 'glass shadow-glass py-3' : 'bg-transparent py-5'
@@ -142,7 +143,13 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Full-screen mobile overlay */}
+    </header>
+
+      {/* Full-screen mobile overlay.
+          Rendered OUTSIDE <header>: the header's backdrop-filter (the `glass`
+          class) turns it into the containing block for fixed children, which
+          collapsed this overlay to the header's height and hid the menu items.
+          z-40 keeps it under the header (z-50) so the burger/close button stays on top. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -150,7 +157,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] overflow-y-auto bg-base-950/[0.98] backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-base-950/[0.98] backdrop-blur-2xl md:hidden"
           >
             {/* Decorative glow, matching the hero */}
             <div className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-accent/15 blur-[110px]" />
@@ -232,6 +239,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }
