@@ -228,7 +228,7 @@ export const timeline = [
     org: 'DigiSkills · Coursera',
     period: 'Online',
     description:
-      'MERN Stack Development and Gaming in Mobile Applications (DigiSkills). Introduction to Front-End Development, Programming with JavaScript, and Version Control (Coursera).',
+      'Full Stack Development with MERN (ID CFJT6D2MK) and Mobile Game and App Development (ID DJGZXU9MK) from DigiSkills, verifiable at digiskills.pk/verify. Introduction to Front-End Development, Programming with JavaScript, and Version Control from Coursera.',
     image: '',
   },
 ]
