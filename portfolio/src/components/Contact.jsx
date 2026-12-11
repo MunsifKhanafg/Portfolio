@@ -12,15 +12,38 @@ export default function Contact() {
   const hasResume = useResumeAvailable()
   const [copiedField, setCopiedField] = useState(null) // 'email' | 'phone' | null
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
 
   const updateField = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  // No backend needed: opens the visitor's email app with everything filled in.
-  const handleSubmit = (e) => {
+  // Sends the message straight to the inbox through FormSubmit (free, no
+  // backend). If the request fails, the visitor can still use the email link.
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const subject = `Hiring enquiry from ${form.name}`
-    const body = `${form.message}\n\n— ${form.name}\n${form.email}`
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    if (status === 'sending') return
+    const data = new FormData(e.currentTarget)
+    if (data.get('_honey')) return // spam bots fill this hidden field
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `Portfolio message from ${form.name}`,
+          _replyto: form.email,
+          _template: 'table',
+        }),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || String(json.success) === 'false') throw new Error('send failed')
+      setStatus('sent')
+      setForm({ name: '', email: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
   }
 
   const handleCopy = async (field, value) => {
@@ -169,16 +192,45 @@ export default function Contact() {
               aria-label="Message"
               className="cursor-hover mt-4 w-full resize-none rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-accent/60"
             />
+            <input
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <button
               type="submit"
-              className="cursor-hover group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-base-950 transition-transform hover:-translate-y-0.5"
+              disabled={status === 'sending'}
+              className="cursor-hover group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-base-950 transition-transform hover:-translate-y-0.5 disabled:opacity-60"
             >
-              Send message
-              <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {status === 'sending' ? 'Sending...' : 'Send message'}
+              {status !== 'sending' && (
+                <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              )}
             </button>
-            <p className="mt-3 text-center text-xs text-slate-500">
-              Opens your email app with the message ready to send. Based in Pakistan (UTC+5), working remotely.
-            </p>
+            <div aria-live="polite" className="mt-3 text-center text-sm">
+              {status === 'sent' && (
+                <p className="flex items-center justify-center gap-2 text-accent-emerald">
+                  <FiCheck /> Message sent. I'll reply to your email soon.
+                </p>
+              )}
+              {status === 'error' && (
+                <p className="text-red-300">
+                  Couldn't send that. Please email me directly at{' '}
+                  <a href={`mailto:${profile.email}`} className="underline">
+                    {profile.email}
+                  </a>
+                  .
+                </p>
+              )}
+              {(status === 'idle' || status === 'sending') && (
+                <p className="text-xs text-slate-500">
+                  Goes straight to my inbox. Based in Pakistan (UTC+5), working remotely.
+                </p>
+              )}
+            </div>
           </form>
         </motion.div>
       </div>

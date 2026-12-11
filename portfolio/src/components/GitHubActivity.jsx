@@ -1,15 +1,30 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { FiGithub, FiStar, FiUsers, FiBook, FiArrowUpRight } from 'react-icons/fi'
-import { socials } from '../data/portfolioData.js'
+import { FiGithub, FiBook, FiClock, FiArrowUpRight, FiExternalLink } from 'react-icons/fi'
+import { projects, socials } from '../data/portfolioData.js'
 import SectionHeading from './SectionHeading.jsx'
+
+// Set to false to hide the contribution graph (the green squares).
+const SHOW_CONTRIBUTION_GRAPH = true
 
 const githubUrl = socials.find((s) => s.icon === 'github')?.url ?? ''
 const username = githubUrl.split('/').filter(Boolean).pop()
 
-// Live GitHub activity pulled from the public GitHub API (no key needed).
-// If the request fails or is rate-limited, the whole section quietly hides
-// itself instead of showing an error to a recruiter.
+// Only the repositories that belong to the projects listed on this site are
+// shown, in the same order. Stars and followers are deliberately not shown:
+// recruiters care about the code, not the vanity numbers.
+const featuredRepos = projects
+  .filter((p) => p.github)
+  .map((p) => ({ name: p.github.split('/').filter(Boolean).pop(), description: p.repoDescription }))
+const descriptionByName = Object.fromEntries(featuredRepos.map((r) => [r.name, r.description]))
+const featuredRepoNames = featuredRepos.map((r) => r.name)
+
+function monthYear(iso) {
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+}
+
+// Live data from the public GitHub API (no key needed). If a request fails
+// or is rate-limited, the section quietly hides itself.
 export default function GitHubActivity() {
   const [user, setUser] = useState(null)
   const [repos, setRepos] = useState([])
@@ -19,21 +34,16 @@ export default function GitHubActivity() {
     if (!username) return
     const controller = new AbortController()
     const opts = { signal: controller.signal, headers: { Accept: 'application/vnd.github+json' } }
+    const get = (path) =>
+      fetch(`https://api.github.com/${path}`, opts).then((r) => (r.ok ? r.json() : Promise.reject()))
 
     Promise.all([
-      fetch(`https://api.github.com/users/${username}`, opts).then((r) => (r.ok ? r.json() : Promise.reject())),
-      fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, opts).then((r) =>
-        r.ok ? r.json() : Promise.reject(),
-      ),
+      get(`users/${username}`),
+      Promise.all(featuredRepoNames.map((name) => get(`repos/${username}/${name}`).catch(() => null))),
     ])
       .then(([u, r]) => {
         setUser(u)
-        setRepos(
-          r
-            .filter((repo) => !repo.fork)
-            .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at))
-            .slice(0, 4),
-        )
+        setRepos(r.filter(Boolean))
       })
       .catch(() => {})
 
@@ -42,9 +52,13 @@ export default function GitHubActivity() {
 
   if (!user) return null
 
+  const lastPush = repos.length
+    ? repos.map((r) => r.pushed_at).sort().pop()
+    : user.updated_at
+
   const stats = [
     { icon: FiBook, label: 'Public repos', value: user.public_repos },
-    { icon: FiUsers, label: 'Followers', value: user.followers },
+    { icon: FiClock, label: 'Last activity', value: monthYear(lastPush) },
   ]
 
   return (
@@ -53,7 +67,7 @@ export default function GitHubActivity() {
         <SectionHeading
           eyebrow="Open source"
           title="Code you can inspect"
-          subtitle="Live from my GitHub profile. Every repository is public so you can read how I write code."
+          subtitle="The repositories behind the projects above. Everything is public so you can read how I write code."
         />
 
         <motion.div
@@ -79,7 +93,7 @@ export default function GitHubActivity() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {stats.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="rounded-2xl bg-white/5 px-4 py-2.5 text-center">
                   <p className="flex items-center justify-center gap-1.5 font-display text-lg font-semibold text-white">
@@ -96,13 +110,13 @@ export default function GitHubActivity() {
                 className="cursor-hover group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-base-950 transition-transform hover:-translate-y-0.5"
               >
                 <FiGithub />
-                Follow
+                View GitHub profile
                 <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
 
-          {!chartFailed && (
+          {SHOW_CONTRIBUTION_GRAPH && !chartFailed && (
             <div className="mt-7 overflow-x-auto rounded-2xl bg-white/[0.03] p-4">
               <img
                 src={`https://ghchart.rshah.org/7dd3fc/${user.login}`}
@@ -126,15 +140,14 @@ export default function GitHubActivity() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <p className="truncate font-mono text-sm font-medium text-accent">{repo.name}</p>
-                    <span className="flex shrink-0 items-center gap-1 text-xs text-slate-500">
-                      <FiStar size={12} />
-                      {repo.stargazers_count}
-                    </span>
+                    <FiExternalLink size={14} className="shrink-0 text-slate-500" />
                   </div>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-400">
-                    {repo.description || 'No description yet.'}
+                  <p className="mt-2 line-clamp-4 text-sm text-slate-400">
+                    {descriptionByName[repo.name] || repo.description || 'Source code for the project above.'}
                   </p>
-                  {repo.language && <p className="mt-3 font-mono text-[11px] text-slate-500">{repo.language}</p>}
+                  <p className="mt-3 font-mono text-[11px] text-slate-500">
+                    {[repo.language, `Updated ${monthYear(repo.pushed_at)}`].filter(Boolean).join(' · ')}
+                  </p>
                 </a>
               ))}
             </div>

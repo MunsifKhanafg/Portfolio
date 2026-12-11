@@ -173,6 +173,8 @@ export const projects = [
       'Automated test suite covering grading, fees, and security rules',
     ],
     github: 'https://github.com/MunsifKhanafg/smart-campus-frontend',
+    repoDescription:
+      'React front end for ILMSphere, a university management platform with role-based dashboards for principal, HOD, teachers, finance staff and students. Covers admissions, fees, exams, timetables and the library.',
     live: 'https://smart-campus-frontend-brown.vercel.app/',
     caseStudy: {
       problem:
@@ -209,6 +211,8 @@ export const projects = [
       'Separate client and provider experience',
     ],
     github: 'https://github.com/MunsifKhanafg/smart-appointment-booking',
+    repoDescription:
+      'Appointment booking app with live slot availability, booking confirmation and separate client and provider flows. Built with React, Node.js, MongoDB and Tailwind CSS.',
     live: 'https://smart-appointment-booking.vercel.app/',
     caseStudy: {
       problem: 'Booking appointments by message means constant back-and-forth about which slots are free.',
@@ -241,6 +245,8 @@ export const projects = [
       'Mobile-first interface',
     ],
     github: 'https://github.com/MunsifKhanafg/service-booking-app',
+    repoDescription:
+      'Mobile-first service booking app where customers browse services, pick a time slot and confirm an appointment. Built with React and Tailwind CSS.',
     live: 'https://munsifkhanafg.github.io/service-booking-app/',
     images: [
       '/projects/service-booking-app-1.PNG',
@@ -265,6 +271,8 @@ export const projects = [
       'At-a-glance rental overview',
     ],
     github: 'https://github.com/MunsifKhanafg/property-rental-dashboard',
+    repoDescription:
+      'Admin dashboard for managing property listings, tracking availability and monitoring rental activity at a glance. Built with React and Tailwind CSS.',
     live: 'https://munsifkhanafg.github.io/property-rental-dashboard/',
     images: [
       '/projects/property-rental-dashboard-1.PNG',
