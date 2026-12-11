@@ -10,13 +10,22 @@ export default {
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
+        // Soft off-white instead of pure #fff: easier on the eyes on dark
+        // backgrounds (same approach as Apple, Linear and Vercel).
+        // Every text-white / bg-white in the site picks this up.
+        white: '#F5F5F7',
+        // Slightly lighter than Tailwind's default so small grey labels pass
+        // WCAG AA contrast (4.5:1) on the dark background.
+        slate: {
+          500: '#8391a7',
+        },
         base: {
-          950: '#05070a',
-          900: '#0a0d12',
-          850: '#0e1218',
-          800: '#12161e',
-          700: '#1a1f2b',
-          600: '#252b3a',
+          950: '#0a0c10',
+          900: '#0e1117',
+          850: '#12161d',
+          800: '#161b24',
+          700: '#1e2430',
+          600: '#2a3140',
         },
         accent: {
           DEFAULT: '#7dd3fc',

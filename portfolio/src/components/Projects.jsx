@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FiGithub, FiExternalLink, FiArrowUpRight, FiCheck } from 'react-icons/fi'
+import { FiGithub, FiExternalLink, FiArrowUpRight, FiCheck, FiChevronDown } from 'react-icons/fi'
 import { projects, socials } from '../data/portfolioData.js'
+import { TECH_ICONS } from '../lib/techIcons.js'
 import SectionHeading from './SectionHeading.jsx'
 
 // Deterministic gradient per project (based on id) so placeholder cards
@@ -80,7 +81,45 @@ function ProjectCover({ project }) {
   )
 }
 
+function CaseStudy({ study }) {
+  const rows = [
+    ['Problem', study.problem],
+    ['My role', study.role],
+    ['Result', study.result],
+  ]
+  return (
+    <motion.div
+      initial={{ height: 0, opacity: 0 }}
+      animate={{ height: 'auto', opacity: 1 }}
+      exit={{ height: 0, opacity: 0 }}
+      transition={{ duration: 0.35, ease: 'easeInOut' }}
+      className="overflow-hidden"
+    >
+      <div className="mt-5 space-y-3 rounded-2xl border border-white/5 bg-white/[0.03] p-4 text-sm">
+        {rows.map(([label, text]) => (
+          <div key={label}>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/80">{label}</p>
+            <p className="mt-1 text-slate-300">{text}</p>
+          </div>
+        ))}
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/80">Key decisions</p>
+          <ul className="mt-1 space-y-1">
+            {study.decisions.map((d) => (
+              <li key={d} className="flex items-start gap-2 text-slate-300">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-violet" />
+                {d}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
 function ProjectCard({ project, index, large }) {
+  const [showStudy, setShowStudy] = useState(false)
   return (
     <motion.article
       initial={{ opacity: 0, y: 40 }}
@@ -152,22 +191,44 @@ function ProjectCard({ project, index, large }) {
         )}
 
         <div className="mt-5 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-400"
-            >
-              {tag}
-            </span>
-          ))}
+          {project.tags.map((tag) => {
+            const brand = TECH_ICONS[tag]
+            const TagIcon = brand?.icon
+            return (
+              <span
+                key={tag}
+                className="inline-flex items-center gap-1.5 rounded-md bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300"
+              >
+                {TagIcon && <TagIcon size={12} style={{ color: brand.color }} />}
+                {tag}
+              </span>
+            )
+          })}
         </div>
+
+        {project.caseStudy && (
+          <>
+            <button
+              type="button"
+              onClick={() => setShowStudy((v) => !v)}
+              aria-expanded={showStudy}
+              className="cursor-hover mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-slate-200 hover:text-white"
+            >
+              {showStudy ? 'Hide case study' : 'Read case study'}
+              <FiChevronDown className={`transition-transform ${showStudy ? 'rotate-180' : ''}`} />
+            </button>
+            <AnimatePresence initial={false}>
+              {showStudy && <CaseStudy study={project.caseStudy} />}
+            </AnimatePresence>
+          </>
+        )}
 
         {project.live && (
           <a
             href={project.live}
             target="_blank"
             rel="noreferrer"
-            className="cursor-hover group/link mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+            className="cursor-hover group/link mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
           >
             View live
             <FiArrowUpRight className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />

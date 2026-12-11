@@ -1,49 +1,8 @@
 import { motion } from 'framer-motion'
-import {
-  SiJavascript,
-  SiHtml5,
-  SiCss,
-  SiMysql,
-  SiReact,
-  SiRedux,
-  SiNodedotjs,
-  SiExpress,
-  SiTailwindcss,
-  SiMongodb,
-  SiGit,
-  SiGithub,
-  SiSocketdotio,
-  SiDocker,
-  SiJenkins,
-  SiKubernetes,
-  SiVercel,
-  SiFlutter,
-} from 'react-icons/si'
 import { FiCode, FiLayers, FiDatabase, FiTool } from 'react-icons/fi'
 import { skills } from '../data/portfolioData.js'
+import { TECH_ICONS } from '../lib/techIcons.js'
 import SectionHeading from './SectionHeading.jsx'
-
-const ICON_MAP = {
-  JavaScript: SiJavascript,
-  HTML5: SiHtml5,
-  CSS3: SiCss,
-  SQL: SiMysql,
-  React: SiReact,
-  'Redux Toolkit': SiRedux,
-  'Node.js': SiNodedotjs,
-  Express: SiExpress,
-  'Tailwind CSS': SiTailwindcss,
-  MongoDB: SiMongodb,
-  Git: SiGit,
-  GitHub: SiGithub,
-  'Socket.io': SiSocketdotio,
-  Docker: SiDocker,
-  Jenkins: SiJenkins,
-  Kubernetes: SiKubernetes,
-  'CI/CD': FiTool,
-  Vercel: SiVercel,
-  Flutter: SiFlutter,
-}
 
 const CATEGORY_ICONS = {
   Languages: FiCode,
@@ -91,13 +50,14 @@ export default function Skills() {
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {items.map((skill) => {
-                    const Icon = ICON_MAP[skill] ?? FiCode
+                    const brand = TECH_ICONS[skill]
+                    const Icon = brand?.icon ?? FiCode
                     return (
                       <div
                         key={skill}
                         className="cursor-hover flex items-center gap-2 rounded-xl bg-white/[0.03] px-3 py-2.5 text-sm text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white"
                       >
-                        <Icon size={15} className="shrink-0 opacity-70" />
+                        <Icon size={16} className="shrink-0" style={brand ? { color: brand.color } : { opacity: 0.7 }} />
                         <span className="truncate">{skill}</span>
                       </div>
                     )

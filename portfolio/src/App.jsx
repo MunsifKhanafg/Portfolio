@@ -3,10 +3,13 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import CustomCursor from './components/CustomCursor.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import TechStrip from './components/TechStrip.jsx'
 import About from './components/About.jsx'
+import Services from './components/Services.jsx'
 import Projects from './components/Projects.jsx'
 import Timeline from './components/Timeline.jsx'
 import Skills from './components/Skills.jsx'
+import GitHubActivity from './components/GitHubActivity.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppFloat from './components/WhatsAppFloat.jsx'
@@ -47,10 +50,13 @@ export default function App() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
         <Hero />
+        <TechStrip />
         <About />
+        <Services />
         <Projects />
         <Timeline />
         <Skills />
+        <GitHubActivity />
         <Contact />
       </motion.main>
 

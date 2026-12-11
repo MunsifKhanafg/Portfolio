@@ -36,10 +36,68 @@ export const socials = [
 
 // ── Proof strip shown under the hero buttons ─────────────────────────────
 export const proofStats = [
-  { value: 'MERN', label: 'Hands-on experience' },
-  { value: 'Socket.io', label: 'Real-time apps' },
-  { value: 'REST APIs', label: 'Node & Express' },
+  { value: '5', label: 'Live projects online' },
+  { value: 'MERN', label: 'Full-stack specialist' },
+  { value: 'Real-time', label: 'Socket.io apps' },
   { value: 'Remote', label: 'Open to roles' },
+]
+
+// ── Logos shown in the scrolling tech strip under the hero ──────────────
+// Names must match keys in src/lib/techIcons.js
+export const techStrip = [
+  'React',
+  'Node.js',
+  'Express',
+  'MongoDB',
+  'Redux Toolkit',
+  'Socket.io',
+  'Tailwind CSS',
+  'JavaScript',
+  'JWT',
+  'Stripe',
+  'Git',
+  'GitHub',
+  'Vercel',
+  'MySQL',
+  'PHP',
+  'Flutter',
+]
+
+// ── "What I can do for you" — written for people who want to hire ───────
+// icon: 'layers' | 'zap' | 'grid' | 'card'
+export const services = [
+  {
+    id: 'fullstack',
+    icon: 'layers',
+    title: 'Full-stack web apps',
+    description:
+      'End-to-end MERN products: React front end, Node/Express REST API, MongoDB data models and JWT authentication.',
+    example: 'ILMSphere university platform',
+  },
+  {
+    id: 'realtime',
+    icon: 'zap',
+    title: 'Real-time features',
+    description:
+      'Live order tracking, kitchen displays and instant updates across screens using Socket.io.',
+    example: 'Aurum Dining POS',
+  },
+  {
+    id: 'dashboards',
+    icon: 'grid',
+    title: 'Admin dashboards',
+    description:
+      'Role-based dashboards for managers, staff and customers, with clean data tables, forms and overviews.',
+    example: 'Property Rental Dashboard',
+  },
+  {
+    id: 'booking',
+    icon: 'card',
+    title: 'Booking & payments',
+    description:
+      'Scheduling flows with live availability, confirmations and online payment integration.',
+    example: 'Smart Appointment Booking',
+  },
 ]
 
 // ── Bento grid content for the About section ──────────────────────────────
@@ -76,6 +134,17 @@ export const projects = [
     ],
     github: '',
     live: 'https://restaurant-frontend-five-psi.vercel.app/',
+    caseStudy: {
+      problem:
+        'Guests, floor staff and the kitchen all need to see the same order status the moment it changes, without refreshing pages.',
+      role: 'Full-stack: database schema, REST API, real-time layer and React UI.',
+      decisions: [
+        'Socket.io pushes new orders straight to the kitchen display.',
+        'Role-based access keeps staff, kitchen and admin screens separate.',
+        'Cook-time estimates drive live progress bars for guests.',
+      ],
+      result: 'Deployed end-to-end ordering, kitchen and delivery flow with a live demo.',
+    },
     images: [
       '/projects/aurum-dining-1.PNG',
       '/projects/aurum-dining-2.PNG',
@@ -105,6 +174,18 @@ export const projects = [
     ],
     github: 'https://github.com/MunsifKhanafg/smart-campus-frontend',
     live: 'https://smart-campus-frontend-brown.vercel.app/',
+    caseStudy: {
+      problem:
+        'Admissions, fees, exams, timetables and the library usually live in separate tools, so staff and students keep switching systems.',
+      role: 'Full-stack: REST API, MongoDB models, authentication and role-specific React dashboards.',
+      decisions: [
+        'JWT authentication with a separate dashboard for each role.',
+        'Automatic timetable generation instead of manual scheduling.',
+        'Automated tests cover grading, fees and security rules.',
+        'AI assistant answers from the uploaded course material.',
+      ],
+      result: 'One deployed platform covering five roles, from principal to student.',
+    },
     images: [
       '/projects/smart-campus-1.PNG',
       '/projects/smart-campus-2.PNG',
@@ -129,6 +210,15 @@ export const projects = [
     ],
     github: 'https://github.com/MunsifKhanafg/smart-appointment-booking',
     live: 'https://smart-appointment-booking.vercel.app/',
+    caseStudy: {
+      problem: 'Booking appointments by message means constant back-and-forth about which slots are free.',
+      role: 'Full-stack: booking logic, API and the React interface.',
+      decisions: [
+        'Slot availability is checked live so double bookings are avoided.',
+        'Clients and providers get separate experiences.',
+      ],
+      result: 'A working booking flow from slot selection to confirmation, deployed live.',
+    },
     images: [
       '/projects/smart-appointment-booking-1.PNG',
       '/projects/smart-appointment-booking-2.PNG',

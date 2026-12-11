@@ -11,6 +11,17 @@ const ICONS = { github: FiGithub, linkedin: FiLinkedin, mail: FiMail, phone: FiP
 export default function Contact() {
   const hasResume = useResumeAvailable()
   const [copiedField, setCopiedField] = useState(null) // 'email' | 'phone' | null
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+
+  const updateField = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+
+  // No backend needed: opens the visitor's email app with everything filled in.
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const subject = `Hiring enquiry from ${form.name}`
+    const body = `${form.message}\n\n— ${form.name}\n${form.email}`
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
   const handleCopy = async (field, value) => {
     try {
@@ -122,6 +133,53 @@ export default function Contact() {
               )
             })}
           </div>
+
+          <form onSubmit={handleSubmit} className="relative mx-auto mt-12 max-w-xl border-t border-white/5 pt-10 text-left">
+            <p className="text-center font-mono text-xs uppercase tracking-[0.25em] text-slate-500">
+              Or send a message
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <input
+                name="name"
+                value={form.name}
+                onChange={updateField}
+                required
+                placeholder="Your name"
+                aria-label="Your name"
+                className="cursor-hover rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-accent/60"
+              />
+              <input
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={updateField}
+                required
+                placeholder="Your email"
+                aria-label="Your email"
+                className="cursor-hover rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-accent/60"
+              />
+            </div>
+            <textarea
+              name="message"
+              value={form.message}
+              onChange={updateField}
+              required
+              rows={4}
+              placeholder="Tell me about the role or project"
+              aria-label="Message"
+              className="cursor-hover mt-4 w-full resize-none rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-colors focus:border-accent/60"
+            />
+            <button
+              type="submit"
+              className="cursor-hover group mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-base-950 transition-transform hover:-translate-y-0.5"
+            >
+              Send message
+              <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+            <p className="mt-3 text-center text-xs text-slate-500">
+              Opens your email app with the message ready to send. Based in Pakistan (UTC+5), working remotely.
+            </p>
+          </form>
         </motion.div>
       </div>
     </section>
